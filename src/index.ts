@@ -1,4 +1,4 @@
-import express from "express";
+import express from "express"; 
 import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -10,7 +10,17 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors({ origin: process.env.FRONTEND_URL || true }));
+// FIXED CORS
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://intellisqr.netlify.app",
+    ],
+    credentials: true,
+  })
+);
+
 app.use(express.json());
 
 // routes
